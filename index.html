@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Princess 💖</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:"Comic Sans MS",cursive,sans-serif;
+    overflow:hidden;
+    text-align:center;
+    position: relative; /* for runaway button */
+  }
+  h1 {
+    color:#ff4b6e;
+    text-shadow:0 0 10px #ff4b6e,0 0 20px #ff99ac;
+    animation:glow 1.5s infinite alternate;
+  }
+  @keyframes glow {
+    from {text-shadow:0 0 10px #ff4b6e,0 0 20px #ff99ac;}
+    to   {text-shadow:0 0 20px #ff2e55,0 0 40px #ffb6c1;}
+  }
+  p { font-size:18px; color:#333; }
+  button {
+    margin:10px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff4b6e;
+    color:white;
+    transition:0.2s;
+  }
+  button:hover { transform:scale(1.1); background:#ff2e55; }
+  .heart {
+    position:fixed;
+    bottom:-40px;
+    font-size:22px;
+    animation:floatUp 6s linear forwards;
+    pointer-events:none;
+  }
+  @keyframes floatUp {
+    from {transform:translateY(0); opacity:1;}
+    to   {transform:translateY(-120vh); opacity:0;}
+  }
+  .sprinkle {
+    position:fixed;
+    font-size:24px;
+    animation:sprinkleAnim 1.5s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes sprinkleAnim {
+    0% { transform:translateY(0) scale(1); opacity:1; }
+    100% { transform:translateY(-150px) scale(0.5); opacity:0; }
+  }
+  /* Celebration styles */
+  .celebrate-title {
+    font-size: 2.5em;
+    color: #ff3366;
+    text-shadow: 0 0 20px #ff99cc, 0 0 40px #ff66a3;
+    animation: pulse 2s infinite;
+  }
+  .celebrate-sub {
+    font-size: 1.8em;
+    color: #ff4b6e;
+    margin-top: 10px;
+    animation: glowText 3s infinite alternate;
+  }
+  .celebrate-text {
+    font-size: 1.2em;
+    color: #333;
+    margin-top: 8px;
+  }
+  .celebrate-quote {
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #b3005e;
+    font-style: italic;
+    text-shadow: 0 0 10px pink;
+    animation: fadeIn 3s ease-in;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  @keyframes glowText {
+    from { text-shadow: 0 0 10px #ff66a3; }
+    to   { text-shadow: 0 0 25px #ff1a75; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 40px;
+    animation: rise 8s linear forwards;
+  }
+  @keyframes rise {
+    from { transform: translateY(0); opacity:1; }
+    to   { transform: translateY(-120vh); opacity:0; }
+  }
+  @keyframes fadeOut {
+    from { opacity:1; }
+    to   { opacity:0; }
+  }
+</style>
+</head>
+<body>
+  <div id="content">
+    <h1>🎂 Happy Birthday My Princess 💖</h1>
+    <p>You are the light of my life 🌟,</p>
+    <p>the reason behind my smile 😊,</p>
+    <p>and my most favourite and beautiful person in this world ❤</p>
+    <h2>Do you love me? 😍</h2>
+    <div>
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- Background and Yes music -->
+  <audio id="auto-music" loop>
+    <source src="https://raw.githubusercontent.com/abhi907-ux/birthdaysound/main/auto2.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="yes-music" loop>
+    <source src="https://raw.githubusercontent.com/abhi907-ux/birthdaysound/main/yes2.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+window.onload = () => {
+  let noClicks = 0;
+  const yesBtn = document.getElementById("yes");
+  const noBtn  = document.getElementById("no");
+  const content= document.getElementById("content");
+  const auto   = document.getElementById("auto-music");
+  const yes    = document.getElementById("yes-music");
+
+  // Try to play auto sound immediately
+  auto.play().catch(()=>{
+    // If blocked, start on first click
+    document.body.addEventListener("click", ()=> {
+      auto.play().catch(()=>{});
+    }, {once:true});
+  });
+
+  // Floating background hearts
+  function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+16)+"px";
+    h.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(h);
+    h.addEventListener("animationend",()=>h.remove());
+  }
+  setInterval(createHeart,600);
+
+  // YES button
+  yesBtn.onclick=()=>{
+    if (auto && !auto.paused) auto.pause();
+    if (yes) {
+      yes.currentTime = 0; 
+      yes.play().catch(()=>{});
+    }
+
+    content.innerHTML = `
+      <h1 class="celebrate-title">💖 Yayyy My Love! 💖</h1>
+      <h2 class="celebrate-sub">Happy Birthday to the Queen of My Heart 👑🎂</h2>
+      <p class="celebrate-text">You make my world brighter than a thousand suns ☀️</p>
+      <p class="celebrate-text">You are the melody to my heart’s song 🎶</p>
+      <p class="celebrate-text">And you are my forever, my always, my everything 💍</p>
+      <p class="celebrate-quote"><em>"If I had a flower for every time I thought of you, I could walk in my garden forever 🌹"</em></p>
+    `;
+
+    sprinkleHearts();
+    releaseBalloons();
+    launchConfetti();
+  };
+
+  // Sprinkle hearts
+  function sprinkleHearts(){
+    for(let i=0;i<40;i++){
+      setTimeout(()=>{
+        const s=document.createElement("div");
+        s.className="sprinkle";
+        s.textContent="💖";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=(Math.random()*100+20)+"vh";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1500);
+      }, i*100);
+    }
+  }
+
+  // Balloons
+  function releaseBalloons(){
+    for(let i=0;i<15;i++){
+      setTimeout(()=>{
+        const b=document.createElement("div");
+        b.className="balloon";
+        b.textContent = ["🎈","🎉","💖","🎂"][Math.floor(Math.random()*4)];
+        b.style.left=Math.random()*100+"vw";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),8000);
+      }, i*500);
+    }
+  }
+
+  // Confetti
+  function launchConfetti(){
+    for(let i=0;i<50;i++){
+      setTimeout(()=>{
+        const c=document.createElement("div");
+        c.textContent="✨";
+        c.style.position="fixed";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top=Math.random()*100+"vh";
+        c.style.fontSize="20px";
+        c.style.opacity="1";
+        c.style.animation="fadeOut 2s ease-out forwards";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+      }, i*100);
+    }
+  }
+
+  // NO button
+  noBtn.onclick=()=>{
+    noClicks++;
+    if(noClicks===1){
+      alert("Are you sure? 😂");
+    }
+    else if(noClicks===2){
+      alert("Think again 😂");
+    }
+    else if(noClicks>=3){
+      makeRunaway();
+    }
+  };
+
+  function makeRunaway(){
+    noBtn.style.position="absolute";
+
+    function moveButton(){
+      const x=Math.random()*(window.innerWidth-noBtn.offsetWidth);
+      const y=Math.random()*(window.innerHeight-noBtn.offsetHeight);
+      noBtn.style.left=x+"px";
+      noBtn.style.top=y+"px";
+    }
+
+    // For laptops/desktops
+    noBtn.onmouseover=moveButton;
+
+    // For mobile phones
+    noBtn.ontouchstart=(e)=>{
+      e.preventDefault(); // stop default tap
+      moveButton();
+    };
+  }
+};
+</script>
+</body>
+</html>
